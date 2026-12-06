@@ -1,0 +1,548 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AnchorNav from '../../components/AnchorNav.astro';
+import {
+	ArrowRight,
+	BookOpen,
+	Building2,
+	ChevronDown,
+	Church,
+	Compass,
+	Info,
+	Landmark,
+	MapPin,
+	Mountain,
+	Music2,
+	ScrollText,
+} from 'lucide-astro';
+
+const abbeyDetails = [
+	{
+		title: 'La Coupole & le Clocher',
+		icon: Church,
+		paragraphs: [
+			'Au-dessus de la croisée du transept s’élève une tour lanterne octogonale (XIVe/XVe siècle) montée sur quatre trompes et voûtée d’ogives à huit quartiers rayonnants.',
+			'Elle est éclairée par quatre hautes baies gothiques surmontant les fenêtres romanes originelles, aujourd’hui enfouies sous les combles lors de la surélévation de la toiture à la fin du Moyen Âge.',
+			'Le clocher se termine en éteignoir, conférant à la silhouette de l’abbatiale son allure unique et remarquable dans la vallée.',
+		],
+	},
+	{
+		title: 'Les Murs, le Chevet & le Portail',
+		icon: Building2,
+		paragraphs: [
+			'Les Murs : Les murs sont appareillés en moellons de calcaire de grande dimension (grand appareil calcaire), présentant une épaisseur impressionnante de 1,60 m au niveau du transept et atteignant jusqu’à 3,30 m pour le mur du porche d’entrée. Douze contreforts extérieurs rythment l’édifice, évoquant les douze apôtres du Christ. Des marques de tâcherons sont toujours nettement visibles sur les pierres du transept sud. De rares vestiges de peintures murales subsistent à l’intérieur, aujourd’hui peu lisibles.',
+			'Le Chevet : Le chevet constitue la partie romane la mieux conservée de l’ensemble, dominant directement la route en contrebas et épaulé par six contreforts massifs. Sous la corniche extérieure court une série de modillons sculptés aux motifs variés. Deux des cinq fenêtres sont décorées de chapiteaux historiés, et les chapiteaux de la fenêtre centrale de l’abside sont sculptés d’atlantes et de têtes d’animaux.',
+			'Le Portail : Le portail d’entrée en plein cintre présente de profondes voussures retombant sur neuf colonnes et fausses colonnes de chaque côté, retouché aux XVIIe et XIXe siècles. Le tympan roman est entouré d’une élégante frise de palmettes. Bien que martelé sous la Révolution, il laisse distinctement apparaître le Christ en Gloire siégeant dans sa mandorle, bénissant, orné du nimbe crucifère et vêtu d’habits sacerdotaux, entouré des symboles des quatre Évangélistes.',
+		],
+	},
+];
+
+const abbeyFurnishings = [
+	'Le tombeau de saint Savin (XIIe–XIIIe s.) : sarcophage en pierre qui sert aujourd’hui de maître-autel à l’abbatiale.',
+	'Deux grands panneaux de bois peints (fin du XVe s.) : comprenant chacun 9 tableaux (soit 18 scènes peintes au total) retraçant la vie et les miracles de saint Savin.',
+	'Le Christ en bois (XIVe s.) : remarquable sculpture en bois accrochée face à la chaire.',
+	'Le ciborium ou tour eucharistique (XIVe s.) : structure monumentale en bois doré de près de 6 m de haut, sur plan hexagonal à 3 niveaux ajourés, figurant l’Agneau Pascal et six anges musiciens ; tabernacle créé par David Pons en mai 2005.',
+	'L’orgue historique de 1557 : l’un des plus anciens orgues de France, restauré à l’identique en 1995–1996 par Alain Sals et Charles Henry.',
+	'Le bénitier dit « des Cagots » (XIIe–XVe s.) : provenant de l’ancienne église Saint-Jean, orné de deux personnages sculptés les mains sur les hanches.',
+	'La Chapelle de la Vierge : abrite un ancien maître-autel du XVIIIe siècle attribué aux frères Mazzetty, un retable en bois sculpté des XVIe et XVIIe siècles figurant l’Annonciation et la Nativité, des peintures de voûte signées Jean Chavauty (milieu du XIXe siècle), ainsi qu’une verrière contemporaine créée en 2007 par Alain-Jacques Lévrier-Mussat sur le thème du Livre de l’Apocalypse.',
+];
+
+const treasureItems = [
+	{
+		title: 'Vierge dite « des Croisades » (XIIe s.)',
+		description:
+			'Statue romane assise en bois (sedes sapientiae), les mains disparues. La tradition orale constante lui attribue une provenance de Syrie, rapportée lors des Croisades.',
+	},
+	{
+		title: 'Vierge dite « au long pouce » (XIIe s.)',
+		description:
+			'Provenant de la chapelle Notre-Dame de Castets (ou Sainte-Castère) à Lau. Statue en bois couronnée frappante par la longueur disproportionnée de sa main et de son pouce.',
+	},
+	{
+		title: 'Châsse-reliquaire de saint Savin (XVe–XVIe s.)',
+		description:
+			'Précieux coffret en cuivre argenté et ciselé en forme de château médiéval avec tourelles aux quatre angles, portant l’inscription « Saint Savin priez pour nous » et abritant la majeure partie des reliques du saint ermite.',
+	},
+	{
+		title: 'Notre-Dame de l’Espérance (XIVe–XVe s.)',
+		description:
+			'Statue en bois d’une Vierge enceinte au visage naïf et émouvant, provenant de la chapelle de Piétat et mise à l’abri au Trésor en 2002 pour garantir sa conservation.',
+	},
+	{
+		title: 'Autres trésors cultuels & lapidaires',
+		description:
+			'Une Nativité du XVe siècle en bois doré et polychrome, une grande statue d’évêque du XVe siècle, une croix de procession et deux bustes reliquaires de saint Sébastien et sainte Lucie du XVIIe siècle, des meubles anciens, des vases sacrés du XVIe au XXe siècle, ainsi que des chapiteaux sculptés provenant de l’ancien cloître roman (XIIe–XIIIe siècles).',
+	},
+];
+
+const monasterySpaces = [
+	{
+		direction: 'Au Sud',
+		title: 'L’église abbatiale (XIIe s.)',
+		description:
+			'Seul grand édifice conservé avec la salle capitulaire ; quelques chapiteaux et colonnes du cloître sont exposés au Trésor.',
+		icon: Landmark,
+	},
+	{
+		direction: 'À l’Est',
+		title: 'La salle capitulaire et le dortoir',
+		description:
+			'Sacristie et salle capitulaire au rez-de-chaussée, dortoir de 18 cellules sur deux étages, prolongés à l’arrière par la terrasse du « jardin aux fleurs » dominant la vallée.',
+		icon: Building2,
+	},
+	{
+		direction: 'Au Nord',
+		title: 'La vie communautaire (actuels Mairie & École)',
+		description:
+			'Réfectoire, cuisine, salle et chambre des hôtes, lavoir et boulangerie au rez-de-chaussée ; bibliothèque et infirmerie à l’étage, ouverts sur la « grande allée de promenade », les jardins et vergers.',
+		icon: Compass,
+	},
+	{
+		direction: 'À l’Ouest',
+		title: 'Le logis abbatial',
+		description:
+			'Édifié devant le porche d’entrée de l’abbatiale, accompagné de la basse-cour et des écuries.',
+		icon: MapPin,
+	},
+];
+
+const pietatHistory = [
+	'Érigée sur un éperon rocheux surplombant le village de Saint-Savin et la vallée des Gaves, la chapelle n’a jamais été ni une église paroissiale, ni une dépendance de l’abbaye, mais un sanctuaire autonome de pèlerinage.',
+	'La première mention documentée de la chapelle remonte à 1493. En 1555, la Confrérie de Notre-Dame de Piétat comptait près de 160 membres, parmi lesquels 12 prêtres.',
+	'Vendue comme Bien National sous la Révolution française, elle a été rachetée, patiemment restaurée et rendue au culte au milieu du XIXe siècle sous l’impulsion de Mgr Laurence, évêque de Tarbes.',
+	'Elle est inscrite au titre des Monuments Historiques depuis 1935 et demeure un lieu de culte bien vivant, accueillant chaque année le traditionnel et fervent pèlerinage du 8 septembre (Nativité de la Vierge).',
+];
+
+const pietatPlan = [
+	'L’édifice présente un plan en croix latine orientée nord-est / sud-ouest, terminé par une abside semi-circulaire et flanqué de deux absides latérales formant un faux transept.',
+	'La chapelle de gauche, dédiée à Sainte Anne, est entièrement voûtée en pierre et présente une origine romane probable.',
+	'L’ensemble a connu d’importantes transformations au cours du XVIIIe siècle : construction en 1740 de la sacristie et de la chapelle Saint-Joseph, puis en 1754 agrandissement de la nef vers l’ouest, élévation du clocher à flèche octogonale et percement de la porte d’entrée actuelle.',
+];
+
+const pietatDecor = [
+	{
+		title: 'Retable baroque',
+		text: 'Retable sculpté, peint et doré attribué à Jean Brunelo (début du XVIIIe siècle), redoré en 1860 et victime d’un vol par le passé. Il figure Dieu le Père, une Piéta au centre, ainsi qu’un tabernacle orné du Christ à la colonne et encadré de deux cariatides.',
+	},
+	{
+		title: 'Peintures de la voûte',
+		text: 'Fresques du XVIIIe siècle restaurées avec soin dans les années 1980, figurant un riche décor d’oiseaux et de rinceaux végétaux.',
+	},
+	{
+		title: 'Décor de la première tribune',
+		text: 'Ravissant décor champêtre orné d’arbres et d’animaux peint au fond de la tribune, accompagné de poutres et balustres sculptés.',
+	},
+	{
+		title: 'Reste de fresque',
+		text: 'Vestige d’une peinture murale du XVe siècle encore visible à gauche de la chaire à prêcher datant du XIXe siècle.',
+	},
+	{
+		title: 'Deux toiles en vis-à-vis',
+		text: 'Deux toiles se faisant face dans la nef — une Piéta du XVIIIe siècle et un tableau figurant saint Joseph portant l’Enfant Jésus entouré de personnages en costumes d’époque du XVIIe siècle.',
+	},
+	{
+		title: 'Chapelles latérales',
+		text: 'Chapelles Sainte-Anne et Saint-Joseph pourvues d’autels en marbre blanc solennellement bénis en 1882. (C’est dans cette chapelle que prenait place la statue vénérée de Notre-Dame de l’Espérance avant son transfert au Trésor de l’abbatiale en 2002).',
+	},
+];
+
+const poueyStory = [
+	'Érigée sur les flancs escarpés de la montagne au-dessus du village d’Uz, cette chapelle s’élève sur le site même où débuta l’histoire spirituelle de la commune.',
+	'Au Ve siècle, Savin, jeune noble d’origine espagnole après avoir été formé au monastère Saint-Martin de Ligugé, choisit de se retirer dans la solitude des Pyrénées. Il s’établit à Pouey-Aspé où il vécut pendant 13 années une existence érémitique d’une austérité absolue, logeant dans un abri creusé à même la roche vive.',
+	'Après son trépas, son corps fut solennellement redescendu dans la vallée au monastère primitif de Bencer, donnant naissance au pèlerinage et au bourg de Saint-Savin.',
+	'La chapelle actuelle a été reconstruite au XIXe siècle à l’emplacement de l’ancien ermitage tombé en ruines, et bénie le 12 octobre 1862.',
+	'Particularité architecturale émouvante : le rocher creusé originel où priait et reposait l’ermite demeure directement visible depuis l’extérieur à travers la porte grillagée de l’édifice.',
+];
+
+const navLinks = [
+	{ id: 'abbatiale', label: 'L’Abbatiale & l’Ancien Monastère' },
+	{ id: 'pietat', label: 'Chapelle Notre-Dame de Piétat' },
+	{ id: 'pouey-aspe', label: 'Chapelle de Pouey-Aspé' },
+];
+---
+
+<Layout title="Nos 3 Clochers & Monuments | Patrimoine de Saint-Savin">
+	<main id="contenu">
+		<section class="border-b border-border bg-accent/40 px-4 py-8 lg:px-8 lg:py-12">
+			<div class="mx-auto max-w-7xl">
+				<nav aria-label="Fil d’Ariane" class="flex flex-wrap items-center gap-2 text-xs font-semibold text-primary/70">
+					<a href="/" class="hover:text-primary">Accueil</a>
+					<span aria-hidden="true">/</span>
+					<a href="/patrimoine/renovation-abbatiale" class="hover:text-primary">Patrimoine</a>
+					<span aria-hidden="true">/</span>
+					<span aria-current="page" class="text-primary">Nos 3 Clochers</span>
+				</nav>
+				<div class="mt-8">
+					<p class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-secondary">Patrimoine &amp; Architecture</p>
+					<h1 class="max-w-4xl font-serif text-4xl leading-tight text-primary sm:text-5xl">
+						Nos 3 Clochers &amp; Monuments
+					</h1>
+					<p class="mt-4 max-w-3xl text-base leading-7 text-muted-foreground">
+						Découvrez les trois édifices emblématiques qui façonnent la silhouette et l’identité patrimoniale de Saint-Savin.
+					</p>
+				</div>
+				<aside class="mt-8 flex gap-3 rounded-2xl border border-secondary/40 bg-accent p-5 text-sm leading-6 text-primary sm:p-3">
+					<span class="flex size-30 shrink-0 items-center justify-center rounded-xl bg-white/80 p-1.5">
+						<img src="/logo_mairie_st_savin65_no-text.svg" alt="Logo de la Mairie de Saint-Savin" class="size-full object-contain" />
+					</span>
+					<p class="self-center">
+						<strong>Le saviez-vous ?</strong> En observant attentivement le logo officiel de la commune de Saint-Savin, vous pourrez remarquer la silhouette distincte de nos 3 clochers et édifices patrimoniaux, symbolisant l’ancrage historique et architectural de notre village au cœur de la vallée.
+					</p>
+				</aside>
+			</div>
+		</section>
+
+		<AnchorNav links={navLinks} ariaLabel="Navigation rapide des monuments" />
+
+		<section id="abbatiale" class="scroll-mt-16 px-4 py-14 lg:px-8 lg:py-20">
+			<div class="mx-auto max-w-7xl">
+				<div class="max-w-3xl">
+					<p class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-secondary">Monument 01</p>
+					<h2 class="font-serif text-3xl text-primary sm:text-4xl">L’Abbatiale de Saint-Savin (XIIe siècle)</h2>
+					<p class="mt-3 text-base leading-7 text-muted-foreground">Chef-d’œuvre de l’art roman dans les Pyrénées.</p>
+				</div>
+
+				<div class="mt-9 grid items-start gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+					<figure class="overflow-hidden rounded-2xl border border-primary/30 bg-card shadow-sm">
+						<div class="aspect-[16/10] overflow-hidden">
+							<img
+								src="/images/abbaye_saint-savin.jpg"
+								alt="Vue de l’abbatiale romane de Saint-Savin et du village"
+								class="size-full object-cover"
+							/>
+						</div>
+						<figcaption class="flex items-center gap-2 px-4 py-3 text-xs font-medium text-muted-foreground">
+							<MapPin class="size-3.5 shrink-0 text-secondary" aria-hidden="true" />
+							L’abbatiale romane de Saint-Savin en Hautes-Pyrénées
+						</figcaption>
+					</figure>
+
+					<div class="rounded-2xl border border-border bg-card p-6 sm:p-7">
+						<div class="flex items-center gap-3">
+							<span class="flex size-10 items-center justify-center rounded-xl bg-secondary/10 text-secondary">
+								<Compass class="size-5" aria-hidden="true" />
+							</span>
+							<h3 class="font-serif text-2xl text-primary">Le plan de l’église</h3>
+						</div>
+						<p class="mt-4 text-sm leading-7 text-muted-foreground">
+							L’église de Saint-Savin est un édifice roman du XIIe siècle, imposant (près de 42 m de long sur environ 30 m de large), orienté selon la tradition chrétienne.
+						</p>
+						<p class="mt-3 text-sm leading-7 text-muted-foreground">
+							Elle présente un plan en croix latine constitué d’une nef courte (trois travées de longueurs inégales), d’un transept développé et de trois absides accolées voûtées en cul-de-four.
+						</p>
+						<a
+							href="mailto:mairie@saint-savin.fr?subject=Plan%20d%C3%A9taill%C3%A9%20de%20l%E2%80%99abbatiale"
+							class="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
+						>
+							Télécharger le plan détaillé de l’abbatiale (PDF) <ArrowRight class="size-4" aria-hidden="true" />
+						</a>
+					</div>
+				</div>
+
+				<div class="mt-12">
+					<h3 class="font-serif text-2xl text-primary">Détails architecturaux, mobilier &amp; Musée-Trésor</h3>
+					<p class="mt-2 text-sm leading-6 text-muted-foreground">
+						Explorez les caractéristiques de l’abbatiale et ses collections à travers ces volets détaillés.
+					</p>
+
+					<div class="mt-5 space-y-3">
+						{
+							abbeyDetails.map((detail, i) => {
+								const Icon = detail.icon;
+								return (
+									<details class="group rounded-2xl border border-border bg-card">
+										<summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-primary marker:hidden sm:px-6">
+											<span class="flex items-center gap-3">
+												<span class="flex size-9 items-center justify-center rounded-lg bg-accent text-primary">
+													<Icon class="size-4" aria-hidden="true" />
+												</span>
+												<span class="flex flex-wrap items-center gap-2">
+													Onglet {i + 1} : {detail.title}
+												</span>
+											</span>
+											<ChevronDown class="size-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+										</summary>
+										<div class="space-y-3 border-t border-border px-5 py-5 text-sm leading-7 text-muted-foreground sm:px-6">
+											{detail.paragraphs.map((paragraph) => (
+												<p>{paragraph}</p>
+											))}
+										</div>
+									</details>
+								);
+							})
+						}
+
+						<details class="group rounded-2xl border border-border bg-card">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-primary marker:hidden sm:px-6">
+								<span class="flex items-center gap-3">
+									<span class="flex size-9 items-center justify-center rounded-lg bg-accent text-primary">
+										<Music2 class="size-4" aria-hidden="true" />
+									</span>
+									Onglet 3 : Le Mobilier &amp; Trésors de l’Abbatiale
+								</span>
+								<ChevronDown class="size-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+							</summary>
+							<ol class="list-decimal space-y-3 border-t border-border px-10 py-5 text-sm leading-7 text-muted-foreground sm:px-12">
+								{abbeyFurnishings.map((item) => <li class="pl-1">{item}</li>)}
+							</ol>
+						</details>
+
+						<details class="group rounded-2xl border border-border bg-card">
+							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-primary marker:hidden sm:px-6">
+								<span class="flex items-center gap-3">
+									<span class="flex size-9 items-center justify-center rounded-lg bg-accent text-primary">
+										<BookOpen class="size-4" aria-hidden="true" />
+									</span>
+									Onglet 4 : Le Musée-Trésor d’Art Sacré (intégré à l’Abbatiale)
+								</span>
+								<ChevronDown class="size-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+							</summary>
+							<div class="border-t border-border px-5 py-5 sm:px-6">
+								<h4 class="font-semibold text-primary">Présentation &amp; Histoire</h4>
+								<p class="mt-2 text-sm leading-7 text-muted-foreground">
+									Créé en 1925 par le curé de l’époque, aménagé et enrichi entre 1977 et 1991 dans la salle capitulaire et la sacristie attenante. Il rassemble des pièces insignes d’orfèvrerie, statues et vestiges toujours affectés au culte.
+								</p>
+								<h4 class="mt-6 font-semibold text-primary">Fiches complètes des collections</h4>
+								<div class="mt-3 grid gap-3 sm:grid-cols-2">
+									{
+										treasureItems.map((item) => (
+											<article class="rounded-xl bg-background p-4">
+												<h5 class="font-semibold text-primary">{item.title}</h5>
+												<p class="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p>
+											</article>
+										))
+									}
+								</div>
+							</div>
+						</details>
+					</div>
+				</div>
+
+				<div class="mt-14">
+					<h3 class="font-serif text-2xl text-primary">L’architecture de l’ensemble monastique</h3>
+					<p class="mt-2 text-sm leading-6 text-muted-foreground">
+						Disposition des espaces monastiques autour de l’ancien cloître carré aujourd’hui disparu.
+					</p>
+					<div class="mt-5 grid gap-4 sm:grid-cols-2">
+						{
+							monasterySpaces.map((space) => {
+								const Icon = space.icon;
+								return (
+									<article class="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+										<div class="flex items-start justify-between gap-4">
+											<div>
+												<span class="inline-flex rounded-full bg-secondary px-3 py-1.5 text-xs font-bold text-white">
+													{space.direction}
+												</span>
+												<h4 class="mt-3 font-serif text-lg text-primary">{space.title}</h4>
+											</div>
+											<span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
+												<Icon class="size-5" aria-hidden="true" />
+											</span>
+										</div>
+										<p class="mt-3 text-sm leading-6 text-muted-foreground">{space.description}</p>
+									</article>
+								);
+							})
+						}
+					</div>
+				</div>
+
+				<div class="mt-14">
+					<h3 class="font-serif text-2xl text-primary">Zoom sur la Salle Capitulaire</h3>
+					<p class="mt-2 text-sm leading-6 text-muted-foreground">
+						Un chef-d’œuvre de l’architecture romane préservé au cœur du village.
+					</p>
+					<div class="mt-5 grid overflow-hidden rounded-2xl border border-secondary/40 bg-card shadow-sm lg:grid-cols-[0.8fr_1.2fr]">
+						<article class="bg-accent p-6 sm:p-8">
+							<p class="text-xs font-bold uppercase tracking-[0.16em] text-secondary">Architecture · XIIe siècle</p>
+							<h4 class="mt-2 font-serif text-xl text-primary">Architecture</h4>
+							<p class="mt-4 text-sm leading-7 text-primary/85">
+								Salle rectangulaire d’environ 8 m × 6 m à six travées carrées voûtées d’ogives en boudin, où les moines se réunissaient sous la présidence de l’abbé pour lire la Règle de Saint Benoît. Utilisée comme écurie après la Révolution, puis restaurée en 1858.
+							</p>
+						</article>
+						<div class="p-6 sm:p-8">
+							<h4 class="font-serif text-xl text-primary">Détails sculptés remarquables</h4>
+							<ul class="mt-4 space-y-4 text-sm leading-6 text-muted-foreground">
+								<li>
+									<strong class="text-primary">Les deux colonnes centrales à base romane :</strong> griffes sculptées en forme de serpent lové au nord et de quadrupède couché (agneau) au sud.
+								</li>
+								<li>
+									<strong class="text-primary">Les chapiteaux et baies géminées :</strong> chapiteaux remployés d’origine possiblement mérovingienne ou carolingienne, et baies géminées donnant sur l’ancien cloître ornées d’un décor archaïque et symbolique.
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="pietat" class="scroll-mt-16 border-y border-border bg-white/60 px-4 py-14 lg:px-8 lg:py-20">
+			<div class="mx-auto max-w-7xl">
+				<div class="max-w-3xl">
+					<p class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-secondary">Monument 02</p>
+					<h2 class="font-serif text-3xl text-primary sm:text-4xl">La Chapelle Notre-Dame de Piétat</h2>
+					<p class="mt-3 text-base leading-7 text-muted-foreground">
+						Sanctuaire de dévotion perché sur le promontoire rocheux.
+					</p>
+				</div>
+
+				<div class="mt-9 grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+					<figure class="overflow-hidden rounded-2xl border border-primary/30 bg-card shadow-sm">
+						<div class="aspect-[16/10] overflow-hidden">
+							<img
+								src="/images/chapelle_pietat.jpg"
+								alt="Chapelle Notre-Dame de Piétat perchée sur un promontoire rocheux au-dessus de la vallée"
+								class="size-full object-cover"
+							/>
+						</div>
+						<figcaption class="flex items-center gap-2 px-4 py-3 text-xs font-medium text-muted-foreground">
+							<MapPin class="size-3.5 shrink-0 text-secondary" aria-hidden="true" />
+							La chapelle Notre-Dame de Piétat dominant la vallée
+						</figcaption>
+					</figure>
+
+					<div class="rounded-2xl border border-border bg-card p-6 sm:p-7">
+						<div class="flex items-center gap-3">
+							<span class="flex size-10 items-center justify-center rounded-xl bg-secondary/10 text-secondary">
+								<ScrollText class="size-5" aria-hidden="true" />
+							</span>
+							<h3 class="font-serif text-2xl text-primary">Historique complet</h3>
+						</div>
+						<div class="mt-4 space-y-3 text-sm leading-7 text-muted-foreground">
+							{pietatHistory.map((text) => <p>{text}</p>)}
+						</div>
+					</div>
+				</div>
+
+				<div class="mt-7">
+					<h3 class="font-serif text-2xl text-primary">Le plan complet</h3>
+					<div class="mt-5 grid gap-3 sm:grid-cols-2">
+						{
+							pietatPlan.map((text, index) => (
+								<article class="flex gap-3 rounded-xl border border-border bg-card p-4">
+									<span
+										class="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary/10 font-mono text-xs font-bold text-secondary"
+										aria-hidden="true"
+									>
+										{index + 1}
+									</span>
+									<p class="text-sm leading-6 text-muted-foreground">{text}</p>
+								</article>
+							))
+						}
+					</div>
+				</div>
+
+				<div class="mt-9">
+					<h3 class="font-serif text-2xl text-primary">Mobilier et décor</h3>
+					<div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+						{
+							pietatDecor.map((item, index) => (
+								<article class="rounded-2xl border border-border bg-card p-5 shadow-sm">
+									<span class="font-mono text-xs font-bold text-secondary">0{index + 1}</span>
+									<h4 class="mt-2 font-serif text-lg text-primary">{item.title}</h4>
+									<p class="mt-2 text-sm leading-6 text-muted-foreground">{item.text}</p>
+								</article>
+							))
+						}
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="pouey-aspe" class="scroll-mt-16 px-4 py-14 lg:px-8 lg:py-20">
+			<div class="mx-auto max-w-7xl">
+				<div class="max-w-3xl">
+					<p class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-secondary">Monument 03</p>
+					<h2 class="font-serif text-3xl text-primary sm:text-4xl">La Chapelle de Pouey-Aspé</h2>
+					<p class="mt-3 text-base leading-7 text-muted-foreground">
+						L’ermitage montagnard de Saint Savin, perché sur les hauteurs de la vallée.
+					</p>
+				</div>
+
+				<div class="mt-9 grid items-start gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+					<figure class="overflow-hidden rounded-2xl border border-primary/30 bg-card shadow-sm">
+						<div class="aspect-[16/10] overflow-hidden">
+							<img
+								src="/images/pouey-aspe-chapel.png"
+								alt="Chapelle de Pouey-Aspé dans les montagnes au-dessus du village d’Uz"
+								class="size-full object-cover"
+							/>
+						</div>
+						<figcaption class="flex items-center gap-2 px-4 py-3 text-xs font-medium text-muted-foreground">
+							<MapPin class="size-3.5 shrink-0 text-secondary" aria-hidden="true" />
+							La chapelle de Pouey-Aspé au-dessus du village d’Uz
+						</figcaption>
+					</figure>
+
+					<div class="rounded-2xl border border-border bg-card p-6 sm:p-7">
+						<div class="flex items-center gap-3">
+							<span class="flex size-10 items-center justify-center rounded-xl bg-accent text-primary">
+								<Mountain class="size-5" aria-hidden="true" />
+							</span>
+							<h3 class="font-serif text-2xl text-primary">Aux origines de Saint-Savin</h3>
+						</div>
+						<div class="mt-4 space-y-3 text-sm leading-7 text-muted-foreground">
+							{poueyStory.map((text) => <p>{text}</p>)}
+						</div>
+					</div>
+				</div>
+
+				<aside class="mt-7 rounded-2xl border border-secondary/40 bg-accent p-5 sm:p-7">
+					<div class="flex items-center gap-3">
+						<span class="flex size-10 items-center justify-center rounded-xl bg-white/70 text-primary">
+							<Info class="size-5" aria-hidden="true" />
+						</span>
+						<h3 class="font-serif text-xl text-primary">Accès &amp; informations pratiques</h3>
+					</div>
+					<div class="mt-5 grid gap-4 md:grid-cols-3">
+						<article class="rounded-xl bg-background/70 p-4">
+							<h4 class="font-semibold text-primary">Accès pédestre uniquement</h4>
+							<p class="mt-2 text-sm leading-6 text-muted-foreground">
+								La chapelle n’est accessible qu’à pied via un sentier de randonnée balisé partant d’Uz (compter environ 1h30 de marche en montagne avec dénivelé moyen).
+							</p>
+						</article>
+						<article class="rounded-xl bg-background/70 p-4">
+							<h4 class="font-semibold text-primary">Préservation de l’édifice</h4>
+							<p class="mt-2 text-sm leading-6 text-muted-foreground">
+								Afin de garantir sa parfaite préservation, la chapelle demeure fermée et ne se visite pas au quotidien.
+							</p>
+						</article>
+						<article class="rounded-xl bg-background/70 p-4">
+							<h4 class="font-semibold text-primary">Célébration annuelle</h4>
+							<p class="mt-2 text-sm leading-6 text-muted-foreground">
+								Une messe traditionnelle y est célébrée chaque année au mois d’octobre en hommage à Saint Savin.
+							</p>
+						</article>
+					</div>
+				</aside>
+			</div>
+		</section>
+
+		<section class="bg-primary px-4 py-12 text-primary-foreground lg:px-8 lg:py-14">
+			<div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+				<div>
+					<p class="text-xs font-bold uppercase tracking-[0.16em] text-accent">À préserver ensemble</p>
+					<h2 class="mt-2 max-w-3xl font-serif text-2xl leading-tight sm:text-3xl">
+						Soutenez la préservation de ce patrimoine d’exception : découvrez le grand chantier de rénovation de l’Abbatiale.
+					</h2>
+				</div>
+				<div class="flex flex-col gap-3 sm:flex-row">
+					<a
+						href="/patrimoine/renovation-abbatiale"
+						class="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-bold text-primary transition hover:bg-accent/90"
+					>
+						En savoir plus sur les travaux de l’Abbatiale <ArrowRight class="size-4" aria-hidden="true" />
+					</a>
+					<a
+						href="/patrimoine/histoire-saint-savin"
+						class="inline-flex items-center justify-center gap-2 rounded-full border border-primary-foreground/40 px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary-foreground/10"
+					>
+						Explorer l’Histoire de Saint-Savin
+					</a>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>
