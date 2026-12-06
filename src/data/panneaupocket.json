@@ -1,31 +1,7 @@
 {
-  "updatedAt": "2026-11-23T06:01:13.355Z",
-  "count": 3,
+  "updatedAt": "2026-12-05T05:06:31.999Z",
+  "count": 1,
   "publications": [
-    {
-      "id": "292755644",
-      "title": "⚠️Coupure d’eau pour travaux, secteur Castillou⚠️",
-      "rawDate": "Info modifiée le 22/11/2026",
-      "date": "2026-11-22",
-      "dateFr": "22/11/2026",
-      "descriptionText": "Une coupure d’eau aura lieu ce lundi 23 novembre à partir de 14h et jusqu’à maximum 18h.\n\nLes secteurs concernés sont :\n\nLa place du Castillou, la rue du Castillou, la place du Castet, la rue du Castet, l’impasse du verger,\n\nLe chemin de las Costes.\n\nCette coupure a pour but l’installation d’un compteur sur la conduite principale de ce secteur afin d’améliorer la surveillance de notre réseau d’eau.\n\nMerci d’avance pour votre compréhension.",
-      "descriptionHtml": "<p>Une coupure d’eau aura lieu ce lundi 23 novembre à partir de 14h et jusqu’à maximum 18h.</p><p>Les secteurs concernés sont :</p><p>La place du Castillou, la rue du Castillou, la place du Castet, la rue du Castet, l’impasse du verger,</p><p>Le chemin de las Costes.</p><p><br></p><p>Cette coupure a pour but l’installation d’un compteur sur la conduite principale de ce secteur afin d’améliorer la surveillance de notre réseau d’eau.</p><p><br></p><p>Merci d’avance pour votre compréhension.</p>",
-      "imageUrl": "https://panneau-pocket.s3.gra.perf.cloud.ovh.net/cache/sign_image/1809025632-1795288104-0.jpg/bc7f4b46f1dd8ab2410475d9a1244ae3",
-      "documentUrl": null,
-      "link": "https://app.panneaupocket.com/ville/4275507-saint-savin-65400?panneau=420427693"
-    },
-    {
-      "id": "761426462",
-      "title": "😊Travaux de l’abbatiale 🚧",
-      "rawDate": "Info modifiée le 16/11/2026",
-      "date": "2026-11-16",
-      "dateFr": "16/11/2026",
-      "descriptionText": "Nous vous informons que la dernière tranche de travaux de l’abbatiale a commencé.\n\nLes travaux dureront jusqu’au printemps.\n\nL’échafaudage est en cours de montage, et son implantation nécessitera de fermer la petite porte. L’accès à l’abbatiale restera possible par la grande porte.",
-      "descriptionHtml": "<p>Nous vous informons que la dernière tranche de travaux de l’abbatiale a commencé.</p><p>Les travaux dureront jusqu’au printemps.</p><p>L’échafaudage est en cours de montage, et son implantation nécessitera de fermer la petite porte. L’accès à l’abbatiale restera possible par la grande porte.</p>",
-      "imageUrl": "https://panneau-pocket.s3.gra.perf.cloud.ovh.net/cache/sign_image/19281765866afb450419dea7.24513045-1794852100.jpg/8ec29655991d54c40049dc81693b29b1",
-      "documentUrl": null,
-      "link": "https://app.panneaupocket.com/ville/4275507-saint-savin-65400?panneau=410257477"
-    },
     {
       "id": "1520419008",
       "title": "📲Accompagnement au numérique 😊",
