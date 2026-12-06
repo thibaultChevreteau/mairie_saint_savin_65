@@ -1,5 +1,7 @@
 ---
-import { Clock3, Menu, Phone, X } from 'lucide-astro'
+import { ChevronDown, Clock3, Menu, Phone, X } from 'lucide-astro';
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 
 const navItems = [
 	{ label: 'Accueil', href: '/' },
@@ -7,8 +9,20 @@ const navItems = [
 	{ label: 'Infos Pratiques', href: '/infos-pratiques' },
 	{ label: 'Associations & Services', href: '/associations-services' },
 	{ label: 'La Mairie', href: '/mairie' },
-	{ label: 'Patrimoine', href: '/patrimoine/renovation-abbatiale' },
 ];
+
+const patrimoineSubItems = [
+	{ label: 'Histoire de Saint-Savin', href: '/patrimoine/histoire-saint-savin' },
+	{ label: 'Nos 3 Clochers', href: '/patrimoine/trois-clochers' },
+	{ label: 'L’Abbatiale & sa restauration', href: '/patrimoine/renovation-abbatiale' },
+];
+
+const isPatrimoineActive = currentPath.startsWith('/patrimoine');
+
+function isItemActive(href: string): boolean {
+	if (href === '/') return currentPath === '/';
+	return currentPath === href || currentPath.startsWith(`${href}/`);
+}
 ---
 
 <div class="bg-primary px-4 py-2 text-primary-foreground">
@@ -33,18 +47,67 @@ const navItems = [
 		</a>
 		<nav class="hidden items-center gap-6 lg:flex" aria-label="Navigation principale">
 			{
-				navItems.map((item) => (
-					<a
-						href={item.href}
-						class="whitespace-nowrap text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
-					>
-						{item.label}
-					</a>
-				))
+				navItems.map((item) => {
+					const active = isItemActive(item.href);
+					return (
+						<a
+							href={item.href}
+							aria-current={active ? 'page' : undefined}
+							class={`whitespace-nowrap text-sm transition-colors hover:text-primary ${
+								active ? 'font-semibold text-primary' : 'font-medium text-muted-foreground'
+							}`}
+						>
+							{item.label}
+						</a>
+					);
+				})
 			}
+
+			<div id="patrimoine-dropdown" class="relative">
+				<button
+					type="button"
+					id="patrimoine-menu-button"
+					aria-expanded="false"
+					aria-haspopup="true"
+					aria-controls="patrimoine-submenu"
+					class={`inline-flex items-center gap-1.5 whitespace-nowrap text-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-md px-1 py-0.5 ${
+						isPatrimoineActive ? 'font-semibold text-primary' : 'font-medium text-muted-foreground'
+					}`}
+				>
+					<span>Patrimoine</span>
+					<ChevronDown class="size-4 transition-transform duration-200" id="patrimoine-chevron" aria-hidden="true" />
+				</button>
+
+				<ul
+					id="patrimoine-submenu"
+					class="hidden absolute right-0 top-full z-30 mt-2 w-64 rounded-xl border border-border bg-card p-2 shadow-lg"
+				>
+					{
+						patrimoineSubItems.map((sub) => {
+							const subActive = currentPath === sub.href;
+							return (
+								<li>
+									<a
+										href={sub.href}
+										data-patrimoine-sublink
+										aria-current={subActive ? 'page' : undefined}
+										class={`block rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-accent/60 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+											subActive ? 'bg-accent/70 font-semibold text-primary' : 'font-medium text-foreground'
+										}`}
+									>
+										{sub.label}
+									</a>
+								</li>
+							);
+						})
+					}
+				</ul>
+			</div>
 		</nav>
+
 		<div class="flex items-center gap-2 lg:hidden">
 			<button
+				type="button"
 				id="mobile-menu-button"
 				class="flex size-10 items-center justify-center rounded-full border border-border text-primary"
 				aria-label="Ouvrir le menu"
@@ -56,25 +119,75 @@ const navItems = [
 			</button>
 		</div>
 	</div>
+
 	<nav
 		id="mobile-menu"
 		class="hidden flex-col gap-4 border-t border-border px-4 py-5 lg:hidden"
 		aria-label="Navigation mobile"
 	>
 		{
-			navItems.map((item) => (
-				<a
-					href={item.href}
-					class="font-medium text-primary transition-colors hover:underline"
-				>
-					{item.label}
-				</a>
-			))
+			navItems.map((item) => {
+				const active = isItemActive(item.href);
+				return (
+					<a
+						href={item.href}
+						aria-current={active ? 'page' : undefined}
+						class={`transition-colors hover:underline ${
+							active ? 'font-semibold text-primary underline' : 'font-medium text-primary'
+						}`}
+					>
+						{item.label}
+					</a>
+				);
+			})
 		}
+
+		<div class="border-t border-border pt-3">
+			<button
+				type="button"
+				id="mobile-patrimoine-button"
+				aria-expanded={isPatrimoineActive ? 'true' : 'false'}
+				aria-controls="mobile-patrimoine-submenu"
+				class={`flex w-full items-center justify-between font-medium text-primary ${
+					isPatrimoineActive ? 'font-semibold' : ''
+				}`}
+			>
+				<span>Patrimoine</span>
+				<ChevronDown
+					id="mobile-patrimoine-chevron"
+					class={`size-4 transition-transform duration-200 ${isPatrimoineActive ? 'rotate-180' : ''}`}
+					aria-hidden="true"
+				/>
+			</button>
+			<ul
+				id="mobile-patrimoine-submenu"
+				class={`mt-2 flex-col gap-2 pl-4 border-l-2 border-secondary/30 ${isPatrimoineActive ? 'flex' : 'hidden'}`}
+			>
+				{
+					patrimoineSubItems.map((sub) => {
+						const subActive = currentPath === sub.href;
+						return (
+							<li>
+								<a
+									href={sub.href}
+									aria-current={subActive ? 'page' : undefined}
+									class={`block py-1 text-sm transition-colors hover:text-primary ${
+										subActive ? 'font-semibold text-primary underline' : 'text-muted-foreground'
+									}`}
+								>
+									{sub.label}
+								</a>
+							</li>
+						);
+					})
+				}
+			</ul>
+		</div>
 	</nav>
 </header>
 
 <script>
+	// Mobile main menu toggle
 	const menuButton = document.getElementById('mobile-menu-button');
 	const mobileMenu = document.getElementById('mobile-menu');
 	const menuIcon = menuButton?.querySelector('.menu-icon');
@@ -89,5 +202,112 @@ const navItems = [
 		mobileMenu?.classList.toggle('flex');
 		menuIcon?.classList.toggle('hidden');
 		closeIcon?.classList.toggle('hidden');
+	});
+
+	// Mobile Patrimoine accordion toggle
+	const mobilePatrimoineBtn = document.getElementById('mobile-patrimoine-button');
+	const mobilePatrimoineSubmenu = document.getElementById('mobile-patrimoine-submenu');
+	const mobilePatrimoineChevron = document.getElementById('mobile-patrimoine-chevron');
+
+	mobilePatrimoineBtn?.addEventListener('click', () => {
+		const isExpanded = mobilePatrimoineBtn.getAttribute('aria-expanded') === 'true';
+		mobilePatrimoineBtn.setAttribute('aria-expanded', String(!isExpanded));
+		mobilePatrimoineSubmenu?.classList.toggle('hidden');
+		mobilePatrimoineSubmenu?.classList.toggle('flex');
+		mobilePatrimoineChevron?.classList.toggle('rotate-180');
+	});
+
+	// Desktop Patrimoine dropdown (hybrid hover + click + keyboard RGAA)
+	const dropdown = document.getElementById('patrimoine-dropdown');
+	const triggerBtn = document.getElementById('patrimoine-menu-button');
+	const submenu = document.getElementById('patrimoine-submenu');
+	const chevron = document.getElementById('patrimoine-chevron');
+	const sublinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-patrimoine-sublink]'));
+
+	let closeTimer: ReturnType<typeof setTimeout> | null = null;
+
+	function openSubmenu() {
+		if (closeTimer) {
+			clearTimeout(closeTimer);
+			closeTimer = null;
+		}
+		triggerBtn?.setAttribute('aria-expanded', 'true');
+		submenu?.classList.remove('hidden');
+		chevron?.classList.add('rotate-180');
+	}
+
+	function closeSubmenu(returnFocus = false) {
+		if (closeTimer) {
+			clearTimeout(closeTimer);
+			closeTimer = null;
+		}
+		triggerBtn?.setAttribute('aria-expanded', 'false');
+		submenu?.classList.add('hidden');
+		chevron?.classList.remove('rotate-180');
+		if (returnFocus) {
+			triggerBtn?.focus();
+		}
+	}
+
+	function scheduleClose() {
+		if (closeTimer) clearTimeout(closeTimer);
+		closeTimer = setTimeout(() => {
+			closeSubmenu(false);
+		}, 150);
+	}
+
+	dropdown?.addEventListener('mouseenter', openSubmenu);
+	dropdown?.addEventListener('mouseleave', scheduleClose);
+
+	triggerBtn?.addEventListener('click', () => {
+		const isExpanded = triggerBtn.getAttribute('aria-expanded') === 'true';
+		if (isExpanded) {
+			closeSubmenu(false);
+		} else {
+			openSubmenu();
+		}
+	});
+
+	triggerBtn?.addEventListener('keydown', (e) => {
+		if (e.key === 'ArrowDown') {
+			e.preventDefault();
+			openSubmenu();
+			sublinks[0]?.focus();
+		} else if (e.key === 'Escape') {
+			closeSubmenu(false);
+		}
+	});
+
+	sublinks.forEach((link, index) => {
+		link.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape') {
+				e.preventDefault();
+				closeSubmenu(true);
+			} else if (e.key === 'ArrowDown') {
+				e.preventDefault();
+				const next = sublinks[(index + 1) % sublinks.length];
+				next?.focus();
+			} else if (e.key === 'ArrowUp') {
+				e.preventDefault();
+				if (index === 0) {
+					closeSubmenu(true);
+				} else {
+					sublinks[index - 1]?.focus();
+				}
+			}
+		});
+	});
+
+	dropdown?.addEventListener('focusout', (e) => {
+		const nextFocus = e.relatedTarget as Node | null;
+		if (nextFocus && !dropdown.contains(nextFocus)) {
+			closeSubmenu(false);
+		}
+	});
+
+	document.addEventListener('click', (e) => {
+		if (dropdown && !dropdown.contains(e.target as Node)) {
+			closeSubmenu(false);
+		}
 	});
 </script>
